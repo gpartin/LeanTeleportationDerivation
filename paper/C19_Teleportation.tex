@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\sha}[1]{\allowbreak\texttt{\footnotesize #1}\allowbreak}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\author{Greg D. Partin\\Emergent Physics Lab\\
+\small \href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\title{Teleportation algebra from a native cubical Bell readout\\
+\large Exact recovery, unread receiver, and message lower bound}
+\begin{document}\maketitle
+\begin{abstract}
+Within the unchanged two-field C19 model, a single freely evolving positive-step preparation with unequal shell energies yields a nonzero alternating spin coefficient table. Normalization and cubical turns of the first spin index give four orthonormal Bell basis arrays. Contracting an arbitrary complex input spin column with this resource into the analyzer basis gives four unnormalized receiver columns, each of one quarter of the input norm-squared. The corresponding four corrections recover the input, whereas the summed unread receiver matrix is independent of the unit input. With an arbitrary finite reference, the unread joint matrix factors and the corrected matrix retains every coherence. An exact two-bit message is sufficient and four different labels are necessary in the stated deterministic label-only scheme even for recovery up to a nonzero complex scalar. Lean 4 formalizes these statements in a derivation linked to the accepted C19Bell proof. The teleportation submission is under LeanPool review at this writing. The result is mathematical protocol algebra, not evidence of physical measurement events, spatial transmission, or faster-than-light communication.
+\end{abstract}
+\textbf{Keywords:} quantum teleportation; Bell basis; cubical spin; finite-reference channel; C19 lattice; Lean.
+\section{Native fields and exact evolution}
+The declared V3.7 model uses two complex triples $\Psi_x,\chi_x\in\C^3$ at each site $x\in\mathbb Z^3$. The directed C19 neighborhood contains six face displacements of weight $2$ and twelve edge displacements of weight $1$, with no body diagonals. Let $\chi_0=\kappa=19$, with kinetic weighting $B=1$, and work in dimensionless lattice units. Put
+\begin{align}
+ \rho_\Psi(x)&=\norm{\Psi_x}^2,\quad \rho_\chi(x)=\norm{\chi_x}^2,\quad W_x=\chi_x\wedge\Psi_x,\\
+ (Lf)_x&=\sum_d w_d(f_x-f_{x+d}),\\
+ A_c(u)&=c\wedge u,\qquad A_c^\dagger=\text{Hermitian adjoint of }A_c.
+\end{align}
+The wedge is expressed in the ordered components $(01,02,12)$. The potential's site gradients are
+\begin{align}
+ G_\Psi(x) &= (\rho_\Psi+\rho_\chi)\Psi_x
+       +\frac{2}{361} A_{\chi_x}^\dagger (LW)_x,\\
+ G_\chi(x)&=\left[\rho_\Psi+
+  \frac{3(\rho_\chi-361)^5}{19^8}\right]\chi_x
+       -\frac{2}{361}A_{\Psi_x}^\dagger(LW)_x+2(L\chi)_x .
+\end{align}
+For $F=\Psi,\chi$ the synchronous centered update is
+\begin{equation}
+ F_{n+1}(x)=2F_n(x)-F_{n-1}(x)-h^2G_F(q_n;x),\quad q_n=(\Psi_n,\chi_n).
+ \label{eq:update}
+\end{equation}
+Two initial layers determine the subsequent history exactly. No collapse, sampling, or supplementary evolution equation is appended. The force and uniqueness statements are imported from the pinned C19 action and Born derivation. All conclusions refer to this model and the indicated preparations.
+
+\section{A resource from an explicit history}
+The preparation is inherited from the accepted C19Bell source \cite{bell}. For a positive step $h$, distinct positive-shell energies $E(k)\ne E(l)$, and a cubical seed word $w$ with root entry $w_0=1$, the free two-mode launch has a nonzero component $W_6$ after the alternating readout. In the unit-root convention the component arises from
+\begin{equation}
+ ih(E(k)-E(l))+\frac{h^2}{2}(S(k)-S(l)),
+\end{equation}
+where $S$ is the C19 transport symbol. Its nonzero imaginary part follows from the energy difference. All four subsequent branches use that same resource.
+The signed components of the output table are $(0,W_6,-W_6,0)$. Normalizing gives a two-by-two array
+\begin{equation}
+ M_z=\begin{pmatrix}0&z\\-z&0\end{pmatrix},\qquad |z|^2=\frac12 .
+ \label{eq:resource}
+\end{equation}
+The coefficient carries the phase of the field-derived record. In particular, this array is not asserted to be the state of two localized particles at separated laboratories. The prior Bell origin control shows that the initial two-layer data already give the alternating pattern and that the nonlinear joint-versus-isolated control does not change it. No physical entanglement-generation mechanism is claimed here.
+
+An explicit family witnesses the hypotheses: the Lean theorem \texttt{example\_launch} uses momenta $(t,0,0)$ and $(-2t,0,0)$ for $t>0$, every $h>0$, and the all-ones cubical seed. It does not require a special input spin direction.
+
+\section{The four analyzer arrays}
+Let $U_a$ for $a=0,1,2,3$ denote identity followed by the three cubical half-turns acting on one spin index, in the source's fixed phase convention. The analyzer arrays have first index rotated, $B_a=U_a M_z$, with $\langle B_a,B_b\rangle_F=\delta_{ab}$ under the complex Frobenius inner product. For a balanced nonzero $z$, these give an orthonormal basis of the four-dimensional space of two-index arrays. The source proves orthogonality, completeness and Parseval before defining a correction. Up to convention-dependent phases, the four rotations are represented by the identity and Pauli half-turns. No assertion about a physical Bell measurement follows from basis completeness.
+
+For arbitrary input $v\in\C^2$, form the three-index coefficient array
+\begin{equation}
+ T_{ijk}=v_i(M_z)_{jk}.
+\end{equation}
+Contract the first two indices against the conjugate analyzer:
+\begin{equation}
+ b_{a,k}=\sum_{i,j}\cc{(B_a)_{ij}}T_{ijk}.
+ \label{eq:branch}
+\end{equation}
+The selected four columns are the expansion coefficients of $T$ in the analyzer basis; summing $B_a\otimes b_a$ reconstructs $T$. The resource and analyzer may have different balanced phases in the reusable algebra; in the native-history theorem they are obtained from the same actual normalized word. The matching convention produces a factor $-1/2$ in each corrected column:
+\begin{equation}
+ R_a b_a=-\frac12 v .
+\end{equation}
+Here $R_a$ denotes the specified branch rotor. Its sign is common to every input and the recovery map includes multiplication by $-2$, giving $\mathrm{decode}(a,b_a)=v$. This is an exact linear identity on complex columns and preserves relative phase. The squared branch weights satisfy
+\begin{equation}
+ \norm{b_a}^2=\frac14\norm v^2,\qquad \sum_a\norm{b_a}^2=\norm v^2 .
+\end{equation}
+For unit $v$ these formal weights are all $1/4$. They are not asserted empirical selection frequencies. The protocol operations after extraction, including the joint input attachment, projection, label availability and controlled turn, are mathematical operations specified in the formalization.
+
+\section{No information in the unread receiver}
+Before the label is available, the receiver readout sums branch outer products. In source coordinates the result is
+\begin{equation}
+ \sum_{a=0}^3 b_a b_a^\dagger=\frac{\norm v^2}{2}I_2 .
+\end{equation}
+For unit $v$ this is the maximally mixed matrix $I_2/2$, independent of input. No local matrix calculation on the unread receiver distinguishes $(1,0)^T$ from $(0,1)^T$, or any other normalized spin column. The sender's classical label is required to choose the correction. One cannot infer a communication channel without that message.
+
+The result is stronger than a calculation for isolated pure inputs. Let $V\in\C^{m\times2}$ describe any finite reference coupled to the input spin, with indices $r,s$ for the reference and $i,j$ for the spin. Before the message the joint matrix is
+\begin{equation}
+ \rho^{\mathrm{unread}}_{rs,ij}
+ =\frac{\delta_{ij}}2\sum_k V_{rk}\cc{V_{sk}} .
+\end{equation}
+The reference marginal can contain arbitrary off-diagonal entries, yet the receiver index factors as the maximally mixed two-dimensional matrix. With label-dependent rotor operations, the summed corrected entries satisfy
+\begin{equation}
+ \rho^{\mathrm{corrected}}_{rs,ij}=V_{ri}\cc{V_{sj}}.
+\end{equation}
+Thus the algebra retains all coherent reference off-diagonals, not merely the norm or diagonal probabilities. Specializing the input-reference array to another balanced alternating resource yields the entanglement-swapping identity, again at the coefficient level. A product resource cannot equal the nonzero alternating pair of Eq.~\eqref{eq:resource}; its determinant is zero while the alternating matrix has nonzero determinant.
+
+\section{Converse and classical message size}
+The converse module also tests an arbitrary pair resource. When the analyzer scale is nonzero, the unturned-branch contraction is injective if and only if the resource determinant is nonzero. Injectivity of a single branch alone does not supply balanced quarter weights or the complete cubical correction rule; those are additional conclusions for Eq.~\eqref{eq:resource}.
+
+The label-only message analysis asks whether a deterministic decoder can restore the complex line of every nonzero input from any of the four possible branch columns. Four labels suffice, using the two-bit label defined by the cubical rotations. Suppose fewer than four messages are available. Two distinct branches must share a message. The formal incompatibility argument uses the distinct rotations acting on complex input lines: one fixed decoder for that message would have to return incompatible lines for a common possible received column. Hence even a one-bit label cannot restore every nonzero complex input up to a scalar. This is a statement of the required message capacity within the prescribed protocol, not a lower bound for every conceivable communication scheme. It does not establish transport of matter or operation of separated detectors.
+
+\section{Formal certificate and reproduction}
+The stand-alone source is \href{https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388}{\sha{2ce5cec9443dea9d4963b02dd38afdae9751f388}}. It imports the accepted Bell source\linebreak \sha{cbc5b2f421c5ef5e0031e671ea9608c8883d2705} and C19Core\linebreak \sha{256162ba4119650411258c4776638458ad21a481}. The downstream \href{https://github.com/LeanPool/lean-pool/pull/1519}{LeanPool PR 1519} is submitted and open on December 25, 2026; it must not be called accepted yet. The PR reports a successful source build and axiom/dependency audit, downstream build, style and declaration checks and challenge comparison. The theorem chain does not require simulation or numerical tolerance.
+
+The principal declarations in \texttt{C19Teleportation} include:
+\begin{itemize}
+\item \texttt{from\_history}: freely evolving launch and nonzero $W_6$.
+\item \texttt{teleportation}: complete orthonormal analysis, expansion, equal weights, exact decoding, unread matrix and corrected cross terms using the actual output word.
+\item \texttt{example\_launch}: explicit nonvacuity family at positive step and launch scale.
+\item \texttt{native\_channel}: reference factorization and coherence, entanglement swapping, product obstruction and classical label lower bound.
+\item \texttt{one\_bit\_impossible}, \texttt{two\_bits\_suffice}: exact deterministic-line recovery message comparison.
+\end{itemize}
+To reproduce, clone \url{https://github.com/gpartin/LeanTeleportationDerivation}, check out the cited revision and use the pinned Lean 4.36.0 toolchain and Lake manifest. Run \texttt{lake build}, followed by \texttt{python -X utf8 verify.py}. The verifier checks source declarations, axiom dependencies and selected transitive action statements; no tolerance or random seed is used.
+
+The protocol follows standard quantum teleportation algebra \cite{bennett}. The pool submission explicitly acknowledges an existing LeanQuantumAlg circuit teleportation result \cite{leanquantum}. Its particular contribution is connecting the resource to a specific native C19 readout, deriving the consequences for finite references and proving incompatible-line message capacity under the stated operations.
+
+\section{Conclusion}
+An alternating geometric readout from one C19 history suffices to instantiate a complete mathematical teleportation protocol, with exact quarter weights, input recovery, unread-matrix independence, preservation of reference coherence and a two-bit decoder. The result concerns the coefficients and specified operations. No selection of a single detector outcome, dynamical implementation of classical messaging or separated physical communication channel has been established.
+\section*{Acknowledgments and declaration}
+This research is human-directed and AI-assisted. AI assistants contributed Lean implementation, refactoring, proof port and manuscript preparation. The formal statements and pinned revisions define the mathematical claims. Independent review of physical applicability is invited. LeanPool verification is not experimental validation or journal peer review. No new experimental data are reported. This manuscript is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0); the Lean software retains its separate MIT license.
+
+\begin{thebibliography}{9}
+\bibitem{bennett} C. H. Bennett et al., Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels, \emph{Phys. Rev. Lett.} 70, 1895--1899 (1993). \href{https://doi.org/10.1103/PhysRevLett.70.1895}{doi:10.1103/PhysRevLett.70.1895}.
+\bibitem{bell} G. D. Partin, LeanPool C19Bell, PR 1518 (2026). \url{https://github.com/LeanPool/lean-pool/pull/1518}.
+\bibitem{core} G. D. Partin, C19Core, pinned action (2026). \url{https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481}.
+\bibitem{leanquantum} LeanQuantumAlg, Algorithms/Teleportation.lean, LeanPool (2026). \url{https://github.com/LeanPool/lean-pool/blob/51313807534a39e058e6267ea2468b0e1b226f95/LeanPool/LeanQuantumAlg/Algorithms/Teleportation.lean}.
+\bibitem{source} G. D. Partin, LeanTeleportationDerivation, source snapshot (2026). \url{https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388}.
+\end{thebibliography}
+\end{document}
+
+
+
+
+
