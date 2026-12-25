@@ -98,9 +98,11 @@ theorem lost_direction (z : ℂ) {R : Coeff} (hr : detPair R = 0) :
     refine ⟨![R 0 1, R 1 1], fun e => g ?_, ?_⟩
     · exact ⟨congrFun e 0, congrFun e 1⟩
     · funext i
-      fin_cases i <;> simp [idle_entry, h]
-      right
-      ring
+      fin_cases i
+      · simp [idle_entry, h]
+      · rw [idle_entry]
+        change conj z * (R 0 1 * R 1 1 - R 1 1 * R 0 1) = 0
+        ring
   refine ⟨![R 0 0, R 1 0], fun e => h ?_, ?_⟩
   · exact ⟨congrFun e 0, congrFun e 1⟩
   · funext i
