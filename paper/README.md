@@ -7,3 +7,5 @@ Reproduce the manuscript with pdflatex (two passes). The manuscript describes
 specific public source snapshots and LeanPool submission/acceptance status.
 
 Published manuscript: [Teleportation algebra from a native cubical Bell readout: Exact recovery, unread receiver, and message lower bound](https://doi.org/10.5281/zenodo.25642145).
+
+Zenodo publication version: 1.0.
