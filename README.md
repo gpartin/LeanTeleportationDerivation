@@ -61,3 +61,5 @@ formalization and port. See [tool notices](THIRD_PARTY_NOTICES.md).
 [Teleportation algebra from a native cubical Bell readout](paper/C19_Teleportation.pdf) ([editable LaTeX source](paper/C19_Teleportation.tex)). The manuscript is licensed under CC BY-NC-ND 4.0; the Lean software retains its existing license.
 
 Published manuscript and citation: [DOI 10.5281/zenodo.25642145](https://doi.org/10.5281/zenodo.25642145).
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
