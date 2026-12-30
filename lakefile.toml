@@ -7,12 +7,12 @@ name = "LeanTeleportationDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "256162ba4119650411258c4776638458ad21a481"
+rev = "6e13055f085dd4d867eaabdab9ec70e44fb68b7c"
 
 [[require]]
 name = "LeanBellDerivation"
 git = "https://github.com/gpartin/LeanBellDerivation.git"
-rev = "cbc5b2f421c5ef5e0031e671ea9608c8883d2705"
+rev = "2ae025058de052d55ef52d1ec6b1eb3a53b89c9a"
 
 [leanOptions]
 warningAsError = true
