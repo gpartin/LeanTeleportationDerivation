@@ -46,7 +46,7 @@ a sampled outcome, a physical transmission channel or a new evolution law.
 
 ## Reproduce
 
-Use the pinned Lean 4.36.0 toolchain. Run `lake build` and
+Use the pinned Lean 4.37.0 toolchain. Run `lake build` and
 `python -X utf8 verify.py`. The verifier builds the source, checks the
 axioms of every declaration in all nine modules and checks selected
 transitive dependencies, including the V3.7 site variation.
