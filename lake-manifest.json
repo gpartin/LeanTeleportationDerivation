@@ -10,8 +10,8 @@
       "inherited": false,
       "type": "git",
       "url": "https://github.com/gpartin/LeanBellDerivation.git",
-      "rev": "03e10584c25c2cacf06be4fd3d3bdb442ff5720b",
-      "inputRev": "03e10584c25c2cacf06be4fd3d3bdb442ff5720b",
+      "rev": "3b30c5fba11a5badd200564f10a3ae5da80c5c5e",
+      "inputRev": "3b30c5fba11a5badd200564f10a3ae5da80c5c5e",
       "subDir": null
     },
     {
@@ -22,15 +22,15 @@
       "inherited": true,
       "type": "git",
       "url": "https://github.com/gpartin/LeanBornRuleDerivation.git",
-      "rev": "1a96675eb8adf3a1b589321b2e5a611932b091bd",
-      "inputRev": "1a96675eb8adf3a1b589321b2e5a611932b091bd",
+      "rev": "2ed639e49a7a34d7d8ec5805de29caa96e034497",
+      "inputRev": "2ed639e49a7a34d7d8ec5805de29caa96e034497",
       "subDir": null
     },
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanPauliDerivation.git",
-      "rev": "bea5d6705c7da761235d28df8f1968d893b83255",
-      "inputRev": "bea5d6705c7da761235d28df8f1968d893b83255",
+      "rev": "eafd496834b8dbd69543ee6ddbc3512b1dd192f8",
+      "inputRev": "eafd496834b8dbd69543ee6ddbc3512b1dd192f8",
       "subDir": null,
       "scope": "",
       "inherited": true,
@@ -41,8 +41,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/leanheisenbergderivation.git",
-      "rev": "13f6be2bac4aa0ebc89d6c0aa97f52d17d92ef33",
-      "inputRev": "13f6be2bac4aa0ebc89d6c0aa97f52d17d92ef33",
+      "rev": "d4db001e354488dc94e33ba4712c8003ebfb1e3b",
+      "inputRev": "d4db001e354488dc94e33ba4712c8003ebfb1e3b",
       "subDir": null,
       "scope": "",
       "inherited": true,
