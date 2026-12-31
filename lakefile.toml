@@ -12,7 +12,7 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 [[require]]
 name = "LeanBellDerivation"
 git = "https://github.com/gpartin/LeanBellDerivation.git"
-rev = "c0430a6c227eeb8200f045d37cf79b11b8a4f651"
+rev = "5dcecf41a95c16b45767ef1767a3f0a6d0fb4471"
 
 [leanOptions]
 warningAsError = true
